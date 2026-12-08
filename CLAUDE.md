@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Yambo 5.3.0 fork (`Adolfo-PL/yambo`) that builds the exact TDDFT kernel f_xc = χ₀⁻¹ − P⁻¹ from GW/BSE,
+Yambo 5.3.0 fork (`Talat-UCF/yambo-fxc`, formerly `Adolfo-PL/yambo`) that builds the exact TDDFT kernel f_xc = χ₀⁻¹ − P⁻¹ from GW/BSE,
 so that TDDFT (Casida) reproduces the BSE. Physics goal: excitons, and later trions, in n-doped monolayer
 WS2 (also WSe2). The advisor's TDDFT trion code will consume these kernels.
 

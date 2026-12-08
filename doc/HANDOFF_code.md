@@ -15,7 +15,7 @@ Read this file first, then `doc/greens_function_fxc.md`, which is the full refer
 - The advisor supplies a TDDFT trion code that will consume these kernels.
 
 **Repository.**
-- Fork: `Adolfo-PL/yambo`. Upstream base: `19c1241` (Yambo 5.3.0 r23959). First fork commit: `ac50f1f`.
+- Fork: `Talat-UCF/yambo-fxc` (formerly `Adolfo-PL/yambo`). Upstream base: `19c1241` (Yambo 5.3.0 r23959). First fork commit: `ac50f1f`.
 - Ported from upstream 5.4 (read-only clone of `yambo-code/yambo`, branch `5.4`): the `fill_indexes` intent fix (81d6a687d, below) and the Lkind change (ecd4a9667: `"default"` is full at q > 1, `Lbar not defined at q/=0` warning; 1fceec807/d71faa3d3: `Lkind="tilde"` passes the check). The rest of 5.4 (metal W-av, ChASE, ydiago, MPA, the R-space ALDA OpenMP fix 7197a5e49) is not ported; a full move to 5.4 is planned later.
 - Branch: `claude/nbd-file-generation-path-yidcr2`. Develop and push only there.
 - Push with `git push -u origin claude/nbd-file-generation-path-yidcr2`. On network errors, retry 4 times with 2, 4, 8 and 16 s waits.

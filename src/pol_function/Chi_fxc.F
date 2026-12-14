@@ -196,7 +196,7 @@ subroutine Chi_fxc_eval(iq,iq_mem,X,Xen,Xk,Xw,Dip)
      !
      do ig2=1,ng
        do ig1=1,ng
-         Chi_fxc(ig1,ig2,iw)=cmplx(vs(ig1)*(A(ig1,ig2)-B(ig1,ig2))*vs(ig2),kind=SP)
+         Chi_fxc(ig1,ig2,iw)=vs(ig1)*(A(ig1,ig2)-B(ig1,ig2))*vs(ig2)
        enddo
      enddo
      !
@@ -212,11 +212,11 @@ subroutine Chi_fxc_eval(iq,iq_mem,X,Xen,Xk,Xw,Dip)
    !
    dev_P_chi0=maxval(abs(P_full-C0_full))/max(maxval(abs(C0_full)),tiny(1._SP))
    fxc_body_max=0._SP
-   if (ng>1) fxc_body_max=maxval(abs(Chi_fxc(2:,2:,1)))
+   if (ng>1) fxc_body_max=real(maxval(abs(Chi_fxc(2:,2:,1))),SP)
    !
    call msg('r',' [Chi] Current Q-pt index                ',iq)
    call msg('r',' [Chi] max|P-chi0|/max|chi0|             ',dev_P_chi0)
-   call msg('r',' [Chi] fxc(q,0,0;w1)   [Ha]              ',(/real(Chi_fxc(1,1,1)),aimag(Chi_fxc(1,1,1))/))
+   call msg('r',' [Chi] fxc(q,0,0;w1)   [Ha]              ',real((/real(Chi_fxc(1,1,1)),aimag(Chi_fxc(1,1,1))/),SP))
    if (ng>1) call msg('r',' [Chi] max|fxc| body (G,Gp>0;w1) [Ha]    ',fxc_body_max)
    call msg('r',' [Chi] minimum rcond (chi0, P)            ',&
 &           (/minval(Chi_rcond(1,:)),minval(Chi_rcond(2,:))/))

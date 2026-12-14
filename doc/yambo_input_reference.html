@@ -53,7 +53,7 @@ table.sheet tr:nth-child(even) td { background:#f4f8fb; }
 <p><a href="#sec_qpuse">USING QP ENERGIES IN LATER RUNS</a></p><blockquote><a href="#KfnQPdb">KfnQPdb</a> | <a href="#XfnQPdb">XfnQPdb</a> | <a href="#KfnQP_E">KfnQP_E</a></blockquote>
 <p><a href="#sec_bse">BETHE-SALPETER EQUATION (BSE)</a></p><blockquote><a href="#BSEmod">BSEmod</a> | <a href="#BSKmod">BSKmod</a> | <a href="#BSEBands">BSEBands</a> | <a href="#BSENGexx">BSENGexx</a> | <a href="#BSENGBlk">BSENGBlk</a> | <a href="#BSEQptR">BSEQptR</a> | <a href="#Lkind">Lkind</a> | <a href="#BSSmod">BSSmod</a> | <a href="#BEnRange">BEnRange</a> | <a href="#BEnSteps">BEnSteps</a> | <a href="#BDmRange">BDmRange</a> | <a href="#BLongDir">BLongDir</a> | <a href="#BSEprop">BSEprop</a> | <a href="#WRbsWF">WRbsWF</a> | <a href="#BSSNEig">BSSNEig / BSSEnTarget</a> | <a href="#BSHayTrs">BSHayTrs</a> | <a href="#BSEEhEny">BSEEhEny</a> | <a href="#BSEWWind">BSEWWind</a></blockquote>
 <p><a href="#sec_tddft">TDDFT KERNELS SHIPPED WITH YAMBO</a></p><blockquote><a href="#FxcGRLc">FxcGRLc</a> | <a href="#LRC_alpha">LRC_alpha</a> | <a href="#LRC_beta">LRC_beta</a> | <a href="#PF_alpha">PF_alpha</a> | <a href="#FxcMode">FxcMode</a></blockquote>
-<p><a href="#sec_kernels">KERNELS FROM THE BSE AND TDDFT-CASIDA (THIS FORK)</a></p><blockquote><a href="#BSEChiOut">BSEChiOut</a> | <a href="#BSENGfxc">BSENGfxc</a> | <a href="#BSEGinplane">BSEGinplane</a> | <a href="#BSEChiSolver">BSEChiSolver</a> | <a href="#BSEChiDyn">BSEChiDyn</a> | <a href="#BSEChiKoutW">BSEChiKoutW / BSEChiKoutB</a> | <a href="#ChiFxc">ChiFxc, ChiGMode, ChiGDb, ChiGAxis</a> | <a href="#ChiRcondMin">ChiRcondMin</a></blockquote>
+<p><a href="#sec_kernels">KERNELS FROM THE BSE AND TDDFT-CASIDA (THIS FORK)</a></p><blockquote><a href="#BSEChiOut">BSEChiOut</a> | <a href="#BSENGfxc">BSENGfxc</a> | <a href="#BSEGinplane">BSEGinplane</a> | <a href="#BSEChiNqsTol">BSEChiNqsTol</a> | <a href="#BSEChiSolver">BSEChiSolver</a> | <a href="#BSEChiDyn">BSEChiDyn</a> | <a href="#BSEChiKoutW">BSEChiKoutW / BSEChiKoutB</a> | <a href="#ChiFxc">ChiFxc, ChiGMode, ChiGDb, ChiGAxis</a> | <a href="#ChiRcondMin">ChiRcondMin</a></blockquote>
 <p><a href="#sec_ypp">YPP: EXCITON ANALYSIS</a></p><blockquote><a href="#ypp_excitons">excitons / amplitude</a> | <a href="#ypp_States">States</a> | <a href="#ypp_Weight_treshold">Weight_treshold</a> | <a href="#ypp_Degen_Step">Degen_Step</a> | <a href="#ypp_BSQindex">BSQindex</a> | <a href="#ypp_RandQpts">RandQpts, RandGvec</a></blockquote>
 <p><a href="#sec_guide">TDDFT KERNEL GUIDE: WHICH KERNEL DOES WHAT</a></p>
 <p><a href="#workflow">EXAMPLE WORKFLOW: GW &rarr; BSE &rarr; TDDFT KERNEL</a> | <a href="#converge">CONVERGENCE CHECKLIST</a> | <a href="#pitfalls">COMMON ERRORS</a></p></div>
@@ -708,6 +708,13 @@ response P is f<sub>xc</sub> = &chi;<sub>0</sub><sup>-1</sup> &minus; P<sup>-1</
 <tr><th class="vname">BSEGinplane <span class="fork">fork</span></th><td class="vtype">FLAG</td></tr>
 <tr><td class="vlab"><i>Default:</i></td><td class="vdef">off</td></tr>
 <tr><td colspan="2" class="vdesc">Keep only in-plane G (G<sub>z</sub> = 0) in the exchange and in f<sub>xc</sub>, for layers in the xy plane. The vacuum G<sub>z</sub> vectors otherwise make the basis nearly dependent.</td></tr>
+</table>
+<div class="top">[<a href="#__top__">Back to Top</a>]</div>
+
+<a name="BSEChiNqsTol"></a><table class="var">
+<tr><th class="vname">BSEChiNqsTol <span class="fork">fork</span></th><td class="vtype">REAL</td></tr>
+<tr><td class="vlab"><i>Default:</i></td><td class="vdef">1E-6</td></tr>
+<tr><td colspan="2" class="vdesc">With <code>BSEChiOut= "nqs"</code> or <code>"nqs-res"</code>: relative SVD cutoff of the pair densities &Phi;. Singular values below this fraction of the largest are dropped from the pseudo-inverse. Larger: lower rank, smaller and better conditioned f<sub>xc</sub>, larger residual. Must be in [0,1). The report prints the cutoff and the largest |f<sub>xc</sub>|.</td></tr>
 </table>
 <div class="top">[<a href="#__top__">Back to Top</a>]</div>
 

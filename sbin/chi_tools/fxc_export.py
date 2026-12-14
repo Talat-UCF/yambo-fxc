@@ -23,8 +23,8 @@ The .npz holds the same arrays: G, qpg[iq], q[iq], freqs_eV[iq], fxc[iq] (nw, nG
 --no-text writes only the .npz (no .dat): for large bases and many q, where the text file would be
 several GB.
 
-The .npz is complex128. ndb.Chi stores fxc in Yambo's working precision (single unless Yambo was
-built with double precision): converting to double keeps every stored digit, it adds none.
+The .npz is complex128. ndb.Chi stores fxc in double precision; files written before that change
+hold it in single precision, and converting those to double keeps every stored digit, it adds none.
 
 --inplane keeps only the G with G_z = 0: for a kernel exported with BSEGinplane the other
 rows and columns are zero by construction (exchange and fxc act on the in-plane G only).

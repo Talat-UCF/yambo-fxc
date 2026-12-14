@@ -411,7 +411,7 @@ Every precondition of the identity is checked by the Casida run before any matri
 
 ### D9. Precision
 
-- **Where:** all new linear algebra is `complex(DP)`; `ndb.Chi` stores `chi0`, `P` and `f_xc` as `complex(SP)` (`src/modules/mod_Chi.F:78-80`); the input `BS_mat` is single precision.
+- **Where:** all new linear algebra is `complex(DP)`; `ndb.Chi` stores `chi0` and `P` as `complex(SP)` and `f_xc` as `complex(DP)` (`src/modules/mod_Chi.F`, `src/io/io_Chi.F`; older files with a single-precision `f_xc` are converted on reading). The static Nanoquanta `f_xc` is a pseudo-inverse whose entries can exceed the W part it reproduces by many orders of magnitude, so rounding it to single precision loses that W part when the kernel is projected again; the input `BS_mat` is single precision.
 - **Why:** to keep the two inversions accurate (D2).
 - **Limit:** the result cannot be more accurate than about `1e-7` relative, the precision of `BS_mat`. The stored `f_xc` has a head up to about `5e10` on WS2 (`1/q0^2` scaling).
 

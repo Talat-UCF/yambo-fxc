@@ -40,6 +40,9 @@ module BS
  ! "nqsg-res": as "nqs-res" with the inverse taken per G over all (v k1, c k2) pairs (UCF slides)
  ! "nqsa-res": as "nqs-res" with the inverse element by element, 1/v(G,t)
  character(schlen) :: BS_K_Chi_out="none"
+ ! BSEChiNqsTol: "nqs"/"nqs-res", singular values of the pair functions below this fraction of
+ ! the largest are dropped from the pseudo-inverse (larger: smaller, better conditioned fxc)
+ real(SP) :: BS_K_Chi_nqs_tol=1.E-6_SP
  ! BSEChiSolver: how BSEChiOut computes the BSE response chib(G,G';z): "solve" (default), one
  ! linear solve with z - M per frequency; "diago", one diagonalization of M for all frequencies
  ! (TDDFT_Chi_spectral_setup), checked against "solve" and replaced by it if they disagree

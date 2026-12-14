@@ -15,7 +15,7 @@ integer function io_Chi(X,Xw,ID)
  !            2*iq     -> per-q descriptors
  !            2*iq+1   -> per-q matrices
  !
- use pars,          ONLY:SP,schlen
+ use pars,          ONLY:SP,DP,schlen
  use units,         ONLY:HA2EV,HA2KEL
  use R_lattice,     ONLY:g_vec,bare_qpg,nqibz
  use X_m,           ONLY:X_t
@@ -265,8 +265,9 @@ integer function io_Chi(X,Xw,ID)
    call  io_variable_bulk(ID_frag,3,C3=Chi_P)
    !
    ch="FXC_Q_"//trim(intc(iq))
-   call def_variable_bulk(ID_frag,trim(ch),4,(/2,Chi_ng,Chi_ng,Chi_n_freqs/),SP)
-   call  io_variable_bulk(ID_frag,4,C3=Chi_fxc)
+   ! double on disk (older single-precision files are read and converted by netCDF)
+   call def_variable_bulk(ID_frag,trim(ch),4,(/2,Chi_ng,Chi_ng,Chi_n_freqs/),DP)
+   call  io_variable_bulk(ID_frag,4,Z3=Chi_fxc)
    ch="CHI_RCOND_Q_"//trim(intc(iq))
    if (read_is_on(ID)) Chi_rcond=0._SP
    if (write_is_on(ID_frag).or.variable_exist(ID_frag,trim(ch))) then

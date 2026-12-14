@@ -192,7 +192,7 @@ subroutine K_Chi_dynamic(iq,Xk,W)
  if (.not.BS_K_coupling) call warning('[Chi/BSK] TDA with fxc(w) is inconsistent with ndb.Chi; use BSEmod= "coupling"')
  call msg('r','[Chi/BSK] dynamic Casida: frequencies (fxc taken on the ndb.Chi grid)',nw)
  call msg('r','[Chi/BSK] fxc head at first/last frequency [Ha]',&
-&         (/real(Chi_fxc(1,1,1+i0)),aimag(Chi_fxc(1,1,1+i0)),real(Chi_fxc(1,1,nw+i0)),aimag(Chi_fxc(1,1,nw+i0))/))
+&         real((/real(Chi_fxc(1,1,1+i0)),aimag(Chi_fxc(1,1,1+i0)),real(Chi_fxc(1,1,nw+i0)),aimag(Chi_fxc(1,1,nw+i0))/),SP))
  !
  ! One linear solve per frequency (threads over frequencies)
  !===========================================================

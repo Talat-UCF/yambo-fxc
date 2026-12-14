@@ -485,11 +485,11 @@ subroutine K_kernel(iq,Ken,Xk,q,X,Xw,W_bss)
        chi_antiherm=0._SP
        do jg=1,Chi_ng
          do ig=1,Chi_ng
-           chi_diff=abs(Chi_fxc(ig,jg,1)-conjg(Chi_fxc(jg,ig,1)))
+           chi_diff=real(abs(Chi_fxc(ig,jg,1)-conjg(Chi_fxc(jg,ig,1))),SP)
            chi_scale=abs(bare_qpg(iq,ig))*abs(bare_qpg(iq,jg))
-           chi_raw_norm=max(chi_raw_norm,abs(Chi_fxc(ig,jg,1)))
+           chi_raw_norm=max(chi_raw_norm,real(abs(Chi_fxc(ig,jg,1)),SP))
            chi_raw_antiherm=max(chi_raw_antiherm,chi_diff)
-           chi_norm=max(chi_norm,abs(Chi_fxc(ig,jg,1))*chi_scale)
+           chi_norm=max(chi_norm,real(abs(Chi_fxc(ig,jg,1)),SP)*chi_scale)
            chi_antiherm=max(chi_antiherm,chi_diff*chi_scale)
          enddo
        enddo

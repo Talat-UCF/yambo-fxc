@@ -77,7 +77,9 @@ module Chi_m
  complex(SP), allocatable :: Chi_freqs(:)      ! (n_freqs)
  complex(SP), allocatable :: Chi_0(:,:,:)      ! chi0 (ng,ng,n_freqs)
  complex(SP), allocatable :: Chi_P(:,:,:)      ! P    (ng,ng,n_freqs)
- complex(SP), allocatable :: Chi_fxc(:,:,:)    ! fxc  (ng,ng,n_freqs)
+ ! fxc in double precision: the static Nanoquanta kernel is a pseudo-inverse with entries far
+ ! above the matrix it reproduces, and single precision loses that matrix in the rounding
+ complex(DP), allocatable :: Chi_fxc(:,:,:)    ! fxc  (ng,ng,n_freqs)
  !
  ! Frequency-dependent Casida (BSKmod="CHI", BSEChiDyn). K_kernel leaves fxc out of the
  ! BSE matrix and keeps the transition vertices instead; K_Chi_dynamic projects fxc(w)

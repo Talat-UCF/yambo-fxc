@@ -65,7 +65,7 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
  use parallel_m,     ONLY:ncpu
  use X_m,            ONLY:X_t,X_reset,global_gauge
  use BS,             ONLY:BS_K_coupling,BS_K_dim,BS_H_dim,BS_res_ares_n_mat,BS_n_g_fxc,BS_bands,BS_K_Chi_out,&
-&                         BSE_L_kind,l_BS_ares_from_res,BS_G_inplane,BS_K_Chi_solver
+&                         BSE_L_kind,l_BS_ares_from_res,BS_G_inplane,BS_K_Chi_solver,BS_K_Chi_nqs_tol
  use BS_solvers,     ONLY:BS_mat,BSS_eh_E,BSS_eh_W,BSS_eh_Z,BSS_eh_table,BSS_q0,BSS_dipoles_opt,BSS_eh_f
  use Chi_m,          ONLY:Chi_ng,Chi_n_freqs,Chi_alloc,Chi_free,Chi_freqs,Chi_0,Chi_P,Chi_fxc,Chi_rcond,&
 &                         Chi_QP_applied,Chi_QP_action,Chi_convention,Chi_G_mode,Chi_G_axis,Chi_G_db,&
@@ -107,7 +107,7 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
  complex(DP), allocatable :: fq(:,:),Mq(:,:),Tq(:,:)
  integer                  :: nr,nqs_rank
  real(DP)                 :: nqs_sv(2),nqs_resid,nqs_err,nqs_nrm
- real(DP),    parameter   :: nqs_tol=1.E-6_DP
+ real(DP)                 :: nqs_tol
  ! "nqsg-res": valence and conduction states (BZ k, band), the state of each transition, the
  ! per-G pair matrices X, the per-G "inverse" vpg, its smallest rcond and |vpg v - 1|
  integer,     allocatable :: kv(:),bv(:),kc(:),bc(:),iv(:),ic(:),map_v(:,:),map_c(:,:)
@@ -168,6 +168,8 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
  if (.not.l_BS_ares_from_res.and.iq==1) &
 &  call error('[Chi/BSK] BSEChiOut at the optical q: anti-resonant blocks from the resonant ones only (no ImposeAsym)')
  if (ncpu/=1) call error('[Chi/BSK] BSEChiOut is serial (MPI); use OpenMP threads')
+ nqs_tol=real(BS_K_Chi_nqs_tol,DP)
+ if (l_nqs.and.(nqs_tol<0._DP.or.nqs_tol>=1._DP)) call error('[Chi/BSK] BSEChiNqsTol must be in [0,1)')
  ! the static TDA kernels need only the resonant W block: a resonant BSE run is enough
  l_tda=.not.BS_K_coupling
  if (l_tda.and..not.l_nqs_res) call error('[Chi/BSK] BSEChiOut needs BSEmod= "coupling"')
@@ -366,6 +368,8 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
    if (l_nqs_res)      call msg('r','[Chi/BSK] NQS: resonant rows only (TDA kernel); use it with BSEmod= "resonant"')
    if (.not.l_nqs_res) call msg('r','[Chi/BSK] NQS: all rows (coupling kernel); use it with BSEmod= "coupling"')
    call msg('r','[Chi/BSK] NQS: transitions (rows), G vectors, rank of the pair functions',(/nr,ns,nqs_rank/))
+   call msg('r','[Chi/BSK] NQS: relative SVD cutoff (BSEChiNqsTol), largest |fxc| [Ha]',&
+&           (/real(nqs_tol,SP),real(maxval(abs(fq)),SP)/))
    call msg('r','[Chi/BSK] NQS: smallest kept/largest singular value, residual |Kf - W|/|W|',&
 &           (/real(nqs_sv(2),SP),real(nqs_resid,SP)/))
    if (nqs_resid>1.E-6_DP) call warning('[Chi/BSK] NQS: the kernel does not reproduce the W part (residual '//&
@@ -545,7 +549,7 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
      if (ierr==0) then
        Chi_0(:,:,iw)=cmplx(chi0,kind=SP)
        Chi_P(:,:,iw)=cmplx(Pm,kind=SP)
-       Chi_fxc(:,:,iw)=cmplx(f,kind=SP)
+       Chi_fxc(:,:,iw)=f
        Chi_rcond(:,iw)=real(rc,SP)
        rcp_w(iw)=real(rp,SP)
      endif
@@ -714,7 +718,7 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
    enddo
  enddo
  call msg('r','[Chi/BSK] static fxc head [Ha] and relative anti-Hermitian part',&
-&         (/real(Chi_fxc(1,1,1)),real(herm/max(scale_max,tiny(1._DP)),SP)/))
+&         (/real(Chi_fxc(1,1,1),SP),real(herm/max(scale_max,tiny(1._DP)),SP)/))
  !
  ! Heads on the BSE grid: local minima of |P_00| are zeros of the response, and between
  ! excitons they give poles of the exact kernel, local maxima of -Im q^2 fxc_00 (Gulevich et
@@ -722,15 +726,15 @@ subroutine K_Chi_export(iq,Ken,Xk,W)
  a_max=0._SP
  p_max=0._SP
  do iw=2,nw
-   a_max=max(a_max,-aimag(Chi_fxc(1,1,iw))*abs(bare_qpg(iq,1))**2)
+   a_max=max(a_max,real(-aimag(Chi_fxc(1,1,iw))*abs(bare_qpg(iq,1))**2,SP))
    p_max=max(p_max,abs(Chi_P(1,1,iw)))
  enddo
  n_pole=0
  n_zero=0
  do iw=3,nw-1
-   y0=-aimag(Chi_fxc(1,1,iw-1))*abs(bare_qpg(iq,1))**2
-   y1=-aimag(Chi_fxc(1,1,iw  ))*abs(bare_qpg(iq,1))**2
-   y2=-aimag(Chi_fxc(1,1,iw+1))*abs(bare_qpg(iq,1))**2
+   y0=real(-aimag(Chi_fxc(1,1,iw-1))*abs(bare_qpg(iq,1))**2,SP)
+   y1=real(-aimag(Chi_fxc(1,1,iw  ))*abs(bare_qpg(iq,1))**2,SP)
+   y2=real(-aimag(Chi_fxc(1,1,iw+1))*abs(bare_qpg(iq,1))**2,SP)
    if (y1>y0.and.y1>=y2.and.y1>0.2_SP*a_max.and.n_pole<6) then
      n_pole=n_pole+1
      w_pole(n_pole)=real(zz(iw))*HA2EV

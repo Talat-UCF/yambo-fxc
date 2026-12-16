@@ -17,6 +17,7 @@
 #SBATCH --error=log/wwind_k.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The window model of W (BSEWWind) against the full BSE of bse_wf.sh: one BSE per window D.
 # W is kept inside the window (transitions within D of the lowest one), between it and the rest, and

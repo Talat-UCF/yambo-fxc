@@ -17,6 +17,7 @@
 #SBATCH --error=log/proto_k.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The kernel prototypes (static Nanoquanta, window model, swin, pole form) on this grid, for figures.
 # Run in the folder with SAVE, after w.sh, with nqs.in next to SAVE (the q = 0 export of nqs_wf.sh):

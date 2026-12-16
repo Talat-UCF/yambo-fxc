@@ -17,6 +17,7 @@
 #SBATCH --error=log/fkq_dump.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # F_tt'(q, w): the exported kernel projected on the transitions (Casida matrix pieces),
 # at the q points QS and the frequency window W1..W2 (eV). Uses kx_fq/ndb.Chi of fq_export.sh,

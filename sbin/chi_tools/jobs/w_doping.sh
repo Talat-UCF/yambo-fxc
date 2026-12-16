@@ -17,6 +17,7 @@
 #SBATCH --error=log/w_doping.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # Static screened interaction W(q) of a monolayer against electron doping. One folder per doping
 # level, each with its own SAVE (QE scf + nscf with tot_charge = -x, smearing occupations,

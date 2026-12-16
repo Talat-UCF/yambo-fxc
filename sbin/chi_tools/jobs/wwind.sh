@@ -17,6 +17,7 @@
 #SBATCH --error=log/wwind.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # Window model of W (BSEWWind) against the full reference BSE of exact_kernel.sh.
 #

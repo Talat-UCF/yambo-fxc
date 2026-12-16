@@ -17,6 +17,7 @@
 #SBATCH --error=p2y.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # QE -> Yambo: p2y in the QE <prefix>.save folder, then the SAVE moves to DEST and the yambo setup
 # runs there (r_setup). On a compute node: p2y of a SOC nscf with many bands needs a few GB, more

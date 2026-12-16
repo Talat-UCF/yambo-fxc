@@ -17,6 +17,7 @@
 #SBATCH --error=log/nqs_wf.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The static Nanoquanta kernel at q = 0 and its TDDFT (Casida) spectrum, against the BSE of bse_wf.sh.
 # Run in the folder with SAVE, after w.sh and bse_wf.sh, with nqs.in and nqcas.in next to SAVE

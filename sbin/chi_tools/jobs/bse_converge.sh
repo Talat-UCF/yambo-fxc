@@ -17,6 +17,7 @@
 #SBATCH --error=log/bse_conv.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # BSE convergence for monolayer WS2 in Yambo (static screening em1s + BSE, q = 0, in-plane light).
 # Tracks the lowest bright exciton (A) and its binding energy Eb = (lowest transition of the BSE

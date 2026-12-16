@@ -17,6 +17,7 @@
 #SBATCH --error=gw.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # A plain G0W0 plasmon-pole run (yambo -gw0 p), in the folder with SAVE:
 #   1st time:  bash gw_run.sh     -> writes gw.in (Yambo's defaults, no editor) and stops: edit it

@@ -17,6 +17,7 @@
 #SBATCH --error=log/nqs_exact.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The static Nanoquanta kernel BSEChiOut= "nqs-res"/"nqs" (doc/greens_function_fxc.md, "Static
 # Nanoquanta kernel") in its exact regime, checked against the BSE: with at least as many 3D G

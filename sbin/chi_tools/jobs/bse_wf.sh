@@ -17,6 +17,7 @@
 #SBATCH --error=log/bse_wf.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The k-space shape of the lowest excitons, after w.sh. Run in the folder with SAVE, which holds
 # bse.in and ypp.in (e.g. copies of sbin/chi_tools/inputs/exciton_wf/):

@@ -42,7 +42,9 @@ chain is `exact_kernel.sh`, with `STAGE=` options; GW: `gw_converge.sh`, `gw_run
   ```
   #SBATCH --mail-type=ALL,TIME_LIMIT_80
   #SBATCH --mail-user=ad531114@ucf.edu
+  #SBATCH --account=trahman
   ```
+  (Stokes rejects jobs without an account since December 2026.)
 - Cluster time is expensive: job scripts must check their inputs and fail fast before the expensive step.
 - Plotting scripts are written for the user to edit by hand: a SETTINGS block at the top (title, axis range,
   output name) and one plain line per curve (file, column, label, colour, line style, width; a `#` in front

@@ -17,6 +17,7 @@
 #SBATCH --error=log/nqs_G.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The static Nanoquanta kernel (q = 0) with N G vectors: does its rank, and the binding it gives,
 # grow with the basis? Same transitions, screening and energies as nqs_wf.sh; only BSENGexx and

@@ -14,6 +14,9 @@
 #SBATCH --time=02:00:00
 #SBATCH --job-name=fkq_simple
 #SBATCH --output=fkq_simple.o%A
+#SBATCH --mail-type=ALL,TIME_LIMIT_80
+#SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # F_kq for ONE q: Yambo reads the kernel f_xc(G,G',q,w) from KERNEL/ndb.Chi, projects it on
 # the transitions,

@@ -17,6 +17,7 @@
 #SBATCH --error=log/xq_disp.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 
 # Exciton energies and binding energies at every q from the exported kernel fxc_GG'(q, w):
 # Casida with the q-dependent kernel, solved self-consistently (lambda(w) = w), next to the

@@ -17,6 +17,7 @@
 #SBATCH --error=log/nqs_allq.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # The static Nanoquanta kernel (BSEChiOut= "nqs-res") at every q of BSEQptR, for a TDDFT code.
 # The input J.in (default J=nqs_allq) is the q = 0 export input with the q range set, e.g.

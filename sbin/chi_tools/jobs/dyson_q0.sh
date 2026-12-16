@@ -17,6 +17,7 @@
 #SBATCH --error=log/dyson_q0.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # ChiGMode="DYSON" at q=0 (optical limit): chi0 (KS), P = chi^[G1] from the retarded PPA G0W0
 # Green functions, and fxc = chi0^-1 - P^-1, in the BSE band window.

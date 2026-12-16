@@ -17,6 +17,7 @@
 #SBATCH --error=log/w.e%A
 #SBATCH --mail-type=ALL,TIME_LIMIT_80
 #SBATCH --mail-user=ad531114@ucf.edu
+#SBATCH --account=trahman
 #
 # Static screening (em1s) for a BSE. Run in the folder with SAVE, which holds w.in
 # (e.g. a copy of sbin/chi_tools/inputs/exciton_wf/w.in; its CPU lines are for 24 MPI tasks):
